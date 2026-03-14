@@ -25,12 +25,19 @@ ________________________________________
 📂 Project Structure
 portfolio-website
 │
+
 ├── index.html
+
 ├── style.css
+
 ├── script.js
+
 ├── assets
+
 │   ├── images
+
 │   └── icons
+
 └── README.md
 ________________________________________
 🎯 Purpose of This Project
