@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soujas Mane | CV & Resume</title>
+
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        sysBlue:  '#00d2ff',
+                        sysGreen: '#00ff9d',
+                        sysDark:  '#0a0a0f',
+                        sysCard:  '#12121a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="bg-slate-50 dark:bg-sysDark text-slate-900 dark:text-slate-100 transition-colors duration-500 overflow-x-hidden circuit-bg">
+
+    <!-- ==============================
+         NAVIGATION
+         ============================== -->
+    <nav class="fixed w-full top-0 z-50 glass-panel border-b border-white/5 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-sysBlue shadow-lg shadow-blue-500/20">
+                    <img src="./assets/images/profile.jpg" alt="Soujas Mane" class="w-full h-full object-cover">
+                </div>
+                <div class="hidden md:block">
+                    <div class="mono-text text-[10px] text-sysBlue font-bold uppercase tracking-widest">Sys_Status: Active</div>
+                    <div class="mono-text text-[9px] text-slate-500 uppercase">Mumbai_Node // B.Sc_IT</div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 md:gap-8">
+                <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <a href="./index.html"         class="hover:text-sysBlue transition-colors">.Identity</a>
+                    <a href="./index.html#stats"   class="hover:text-sysBlue transition-colors">.Diagnostics</a>
+                    <a href="./index.html#quests"  class="hover:text-sysBlue transition-colors">.Log</a>
+                    <a href="./index.html#contact" class="hover:text-sysBlue transition-colors">.Uplink</a>
+                </div>
+                <a href="./CV_Resume.html" class="px-4 py-2 bg-sysBlue text-black border border-sysBlue/30 rounded font-mono text-[10px] font-bold uppercase tracking-widest transition-all">
+                    📄 CV / Resume
+                </a>
+                <button id="theme-toggle" class="p-2 glass-panel rounded-lg hover:border-sysBlue transition-colors">
+                    <span id="theme-icon">🌙</span>
+                </button>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="relative z-10 pt-32 pb-20 px-6 max-w-5xl mx-auto">
+
+        <!-- ==============================
+             PAGE HEADER
+             ============================== -->
+        <div class="text-center mb-12">
+            <div class="mono-text text-sysBlue text-xs font-bold uppercase tracking-[0.4em] mb-4">Data_Log // Document_Viewer</div>
+            <h1 class="text-5xl md:text-7xl font-black tracking-tighter mb-4">
+                View My <span class="text-transparent bg-clip-text bg-gradient-to-r from-sysBlue to-blue-600">Documents</span>
+            </h1>
+            <p class="text-slate-500 mono-text text-xs uppercase tracking-widest">Select document type below</p>
+        </div>
+
+        <!-- ==============================
+             CV / RESUME TOGGLE
+             ============================== -->
+        <div class="flex justify-center mb-10">
+            <div class="glass-panel rounded-2xl p-1.5 flex gap-2">
+                <button
+                    id="btn-cv"
+                    onclick="switchDoc('cv')"
+                    class="px-8 py-3 rounded-xl font-black uppercase tracking-widest text-xs transition-all bg-sysBlue text-black"
+                >
+                    📋 CV
+                </button>
+                <button
+                    id="btn-resume"
+                    onclick="switchDoc('resume')"
+                    class="px-8 py-3 rounded-xl font-black uppercase tracking-widest text-xs transition-all text-slate-400 hover:text-white"
+                >
+                    📄 Resume
+                </button>
+            </div>
+        </div>
+
+        <!-- Document Label -->
+        <div class="flex items-center justify-between mb-6">
+            <div class="mono-text text-[10px] text-sysBlue uppercase tracking-widest" id="doc-label">
+                // Currently viewing: Curriculum Vitae (CV)
+            </div>
+            <div class="mono-text text-[10px] text-slate-500 uppercase tracking-widest">
+                Soujas_Mane_2026
+            </div>
+        </div>
+
+        <!-- ==============================
+             CV DOCUMENT
+             ============================== -->
+        <div id="doc-cv" class="glass-panel rounded-3xl overflow-hidden glow-blue">
+
+            <div class="flex items-center gap-3 px-6 py-4 border-b border-white/5">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="mono-text text-[10px] text-slate-500 ml-4 uppercase tracking-widest">Soujas_Mane_CV.pdf</span>
+            </div>
+
+            <div class="p-8 md:p-14 space-y-10">
+
+                <!-- Header -->
+                <div class="border-b border-sysBlue/20 pb-8">
+                    <h2 class="text-4xl md:text-5xl font-black tracking-tighter mb-1">SOUJAS KIRAN MANE</h2>
+                    <p class="text-sysBlue mono-text text-xs uppercase tracking-widest mb-4">B.Sc. IT Student | Software & Hardware Architect</p>
+                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500 mono-text">
+                        <span>📍 Mumbai, India</span>
+                        <span>📧 <a href="mailto:manesoujas@gmail.com" class="hover:text-sysBlue transition-colors">manesoujas@gmail.com</a></span>
+                        <span>📞 +91-8451069187</span>
+                        <span>🐙 <a href="https://github.com/manesoujas" target="_blank" rel="noopener noreferrer" class="hover:text-sysBlue transition-colors">github.com/manesoujas</a></span>
+                        <span>💼 <a href="https://linkedin.com/in/manesoujas" target="_blank" rel="noopener noreferrer" class="hover:text-sysBlue transition-colors">linkedin.com/in/manesoujas</a></span>
+                    </div>
+                </div>
+
+                <!-- Professional Summary -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-4 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Professional Summary <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <p class="text-sm leading-relaxed text-slate-400">
+                        B.Sc. IT student with skills in programming, web development, and computer hardware. Proficient in C++, Java, Python, and frontend technologies. Hands-on experience in PC building, troubleshooting, and basic server management. Seeking internship opportunities to apply technical skills and gain industry experience.
+                    </p>
+                </div>
+
+                <!-- Education -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-4 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Education <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="glass-panel rounded-2xl p-6">
+                        <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
+                            <h4 class="font-bold text-base">Bachelor of Science in Information Technology (B.Sc. IT)</h4>
+                            <span class="mono-text text-[10px] text-sysGreen border border-sysGreen/30 px-2 py-1 rounded">Expected 2027</span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-3">Thakur Ramnarayan College of Arts and Commerce, Mumbai</p>
+                        <p class="mono-text text-[10px] text-slate-500">
+                            Relevant Coursework: Programming (C/C++), DBMS, Web Development, Operating Systems, Data Structures
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Technical Skills -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-4 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Technical Skills <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="glass-panel rounded-2xl p-5">
+                            <p class="mono-text text-[10px] text-sysBlue uppercase mb-3">Programming</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-3 py-1 rounded-full">C++</span>
+                                <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-3 py-1 rounded-full">Java</span>
+                                <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-3 py-1 rounded-full">Python</span>
+                                <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-3 py-1 rounded-full">JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-5">
+                            <p class="mono-text text-[10px] text-sysBlue uppercase mb-3">Web Development</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-3 py-1 rounded-full">HTML</span>
+                                <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-3 py-1 rounded-full">CSS</span>
+                                <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-3 py-1 rounded-full">Bootstrap</span>
+                                <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-3 py-1 rounded-full">Tailwind CSS</span>
+                            </div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-5">
+                            <p class="mono-text text-[10px] text-sysGreen uppercase mb-3">Database</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] bg-sysGreen/10 text-sysGreen border border-sysGreen/20 px-3 py-1 rounded-full">SQL</span>
+                                <span class="text-[10px] bg-sysGreen/10 text-sysGreen border border-sysGreen/20 px-3 py-1 rounded-full">MongoDB (Learning)</span>
+                            </div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-5">
+                            <p class="mono-text text-[10px] text-sysGreen uppercase mb-3">Hardware Skills</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] bg-sysGreen/10 text-sysGreen border border-sysGreen/20 px-3 py-1 rounded-full">PC Building</span>
+                                <span class="text-[10px] bg-sysGreen/10 text-sysGreen border border-sysGreen/20 px-3 py-1 rounded-full">Troubleshooting</span>
+                                <span class="text-[10px] bg-sysGreen/10 text-sysGreen border border-sysGreen/20 px-3 py-1 rounded-full">Laptop Repair</span>
+                                <span class="text-[10px] bg-sysGreen/10 text-sysGreen border border-sysGreen/20 px-3 py-1 rounded-full">Networking</span>
+                                <span class="text-[10px] bg-sysGreen/10 text-sysGreen border border-sysGreen/20 px-3 py-1 rounded-full">Server Management</span>
+                            </div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-5 md:col-span-2">
+                            <p class="mono-text text-[10px] text-slate-400 uppercase mb-3">Tools</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="text-[10px] bg-white/5 text-slate-300 border border-white/10 px-3 py-1 rounded-full">Git</span>
+                                <span class="text-[10px] bg-white/5 text-slate-300 border border-white/10 px-3 py-1 rounded-full">GitHub</span>
+                                <span class="text-[10px] bg-white/5 text-slate-300 border border-white/10 px-3 py-1 rounded-full">VS Code</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-4 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Projects <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="space-y-4">
+
+                        <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-sysBlue">
+                            <div class="flex justify-between items-start flex-wrap gap-2 mb-3">
+                                <h4 class="font-bold">HackCrypt Hackathon Website</h4>
+                                <a href="https://www.trcac.org.in/hackcrypt/" target="_blank" rel="noopener noreferrer" class="mono-text text-[10px] text-sysBlue border border-sysBlue/30 px-2 py-1 rounded hover:bg-sysBlue hover:text-black transition-all">🔗 Live Site</a>
+                            </div>
+                            <ul class="text-sm text-slate-400 space-y-1.5">
+                                <li class="flex gap-2"><span class="text-sysBlue mt-0.5">→</span> Developed and deployed the official hackathon website for TRCAC</li>
+                                <li class="flex gap-2"><span class="text-sysBlue mt-0.5">→</span> Designed responsive UI and structured event information for participants</li>
+                                <li class="flex gap-2"><span class="text-sysBlue mt-0.5">→</span> Collaborated in building a real-world project for college-level event management</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-sysBlue">
+                            <h4 class="font-bold mb-3">Student Feedback Form Website</h4>
+                            <ul class="text-sm text-slate-400 space-y-1.5">
+                                <li class="flex gap-2"><span class="text-sysBlue mt-0.5">→</span> Built a responsive feedback system using HTML, CSS, and Bootstrap</li>
+                                <li class="flex gap-2"><span class="text-sysBlue mt-0.5">→</span> Designed structured forms with validation</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-sysGreen">
+                            <h4 class="font-bold mb-3">C++ OOP Programs</h4>
+                            <ul class="text-sm text-slate-400 space-y-1.5">
+                                <li class="flex gap-2"><span class="text-sysGreen mt-0.5">→</span> Implemented OOP concepts: inheritance, polymorphism, and constructors</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-sysGreen">
+                            <h4 class="font-bold mb-3">Python & SQL Practice</h4>
+                            <ul class="text-sm text-slate-400 space-y-1.5">
+                                <li class="flex gap-2"><span class="text-sysGreen mt-0.5">→</span> Developed logic-based Python programs using loops, functions, and conditions</li>
+                                <li class="flex gap-2"><span class="text-sysGreen mt-0.5">→</span> Created and managed databases using SQL queries and joins</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-4 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Certifications <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="glass-panel rounded-2xl p-5 flex items-center gap-4">
+                            <span class="text-2xl">🏅</span>
+                            <div>
+                                <p class="font-bold text-sm">Hardware and Networking Certification</p>
+                                <p class="mono-text text-[10px] text-slate-500">ICIT Computer Institute</p>
+                            </div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-5 flex items-center gap-4">
+                            <span class="text-2xl">🎓</span>
+                            <div>
+                                <p class="font-bold text-sm">Java + DSA + Full Stack Development</p>
+                                <p class="mono-text text-[10px] text-slate-500">Apna College — <span class="text-sysGreen">In Progress</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activities -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-4 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Activities & Experience <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="glass-panel rounded-2xl p-6 space-y-2">
+                        <p class="text-sm text-slate-400 flex gap-2"><span class="text-sysBlue mt-0.5">→</span> Organized "Site Replica" technical event in college</p>
+                        <p class="text-sm text-slate-400 flex gap-2"><span class="text-sysBlue mt-0.5">→</span> Hands-on experience in PC assembly, upgrades, and troubleshooting</p>
+                        <p class="text-sm text-slate-400 flex gap-2"><span class="text-sysBlue mt-0.5">→</span> Repaired laptops and upgraded system components (RAM, charging port)</p>
+                    </div>
+                </div>
+
+                <!-- Strengths -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-4 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Strengths <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-4 py-2 rounded-full font-bold uppercase tracking-widest">Problem Solving</span>
+                        <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-4 py-2 rounded-full font-bold uppercase tracking-widest">Quick Learner</span>
+                        <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-4 py-2 rounded-full font-bold uppercase tracking-widest">Technical Curiosity</span>
+                        <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-4 py-2 rounded-full font-bold uppercase tracking-widest">SW + HW Integration</span>
+                    </div>
+                </div>
+
+                <!-- Career Objective -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-4 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Career Objective <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <p class="text-sm leading-relaxed text-slate-400">
+                        To obtain an internship in the technology field where I can apply my skills in software development and hardware systems while gaining practical experience and contributing to real-world projects.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==============================
+             RESUME DOCUMENT
+             ============================== -->
+        <div id="doc-resume" class="glass-panel rounded-3xl overflow-hidden glow-blue hidden">
+
+            <div class="flex items-center gap-3 px-6 py-4 border-b border-white/5">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="mono-text text-[10px] text-slate-500 ml-4 uppercase tracking-widest">Soujas_Mane_Resume.pdf</span>
+            </div>
+
+            <div class="p-8 md:p-14 space-y-8">
+
+                <!-- Header -->
+                <div class="border-b border-sysBlue/20 pb-6">
+                    <h2 class="text-4xl md:text-5xl font-black tracking-tighter mb-1">SOUJAS KIRAN MANE</h2>
+                    <p class="text-sysBlue mono-text text-xs uppercase tracking-widest mb-4">B.Sc. IT Student | Full Stack & Hardware</p>
+                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-500 mono-text">
+                        <span>📍 Mumbai, India</span>
+                        <span>📧 <a href="mailto:manesoujas@gmail.com" class="hover:text-sysBlue transition-colors">manesoujas@gmail.com</a></span>
+                        <span>📞 +91-8451069187</span>
+                        <span>🐙 <a href="https://github.com/manesoujas" target="_blank" rel="noopener noreferrer" class="hover:text-sysBlue transition-colors">github.com/manesoujas</a></span>
+                        <span>💼 <a href="https://linkedin.com/in/manesoujas" target="_blank" rel="noopener noreferrer" class="hover:text-sysBlue transition-colors">linkedin.com/in/manesoujas</a></span>
+                    </div>
+                </div>
+
+                <!-- Objective -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-3 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Objective <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        B.Sc. IT student seeking an internship to apply skills in full-stack development and hardware systems. Passionate about bridging software logic with hardware physics to build real-world solutions.
+                    </p>
+                </div>
+
+                <!-- Education -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-3 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Education <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="glass-panel rounded-2xl p-5 flex justify-between flex-wrap gap-2">
+                        <div>
+                            <p class="font-bold text-sm">B.Sc. Information Technology</p>
+                            <p class="text-slate-400 text-xs">Thakur Ramnarayan College of Arts and Commerce, Mumbai</p>
+                        </div>
+                        <span class="mono-text text-[10px] text-sysGreen border border-sysGreen/30 px-2 py-1 rounded h-fit">2024 – 2027</span>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-3 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Skills <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="glass-panel rounded-2xl p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-400">
+                            <div>
+                                <p class="text-sysBlue mono-text text-[10px] uppercase mb-2">Languages</p>
+                                <p>C++, Java, Python, JavaScript</p>
+                            </div>
+                            <div>
+                                <p class="text-sysBlue mono-text text-[10px] uppercase mb-2">Web & Tools</p>
+                                <p>HTML, CSS, Tailwind, Bootstrap, Git, VS Code</p>
+                            </div>
+                            <div>
+                                <p class="text-sysGreen mono-text text-[10px] uppercase mb-2">Hardware</p>
+                                <p>PC Building, Repair, Troubleshooting, Networking</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Projects -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-3 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Key Projects <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-sysBlue">
+                            <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
+                                <p class="font-bold text-sm">HackCrypt Hackathon Website</p>
+                                <a href="https://www.trcac.org.in/hackcrypt/" target="_blank" rel="noopener noreferrer" class="mono-text text-[10px] text-sysBlue border border-sysBlue/30 px-2 py-1 rounded hover:bg-sysBlue hover:text-black transition-all">🔗 Live</a>
+                            </div>
+                            <ul class="text-xs text-slate-400 space-y-1">
+                                <li class="flex gap-2"><span class="text-sysBlue">→</span> Built & deployed official hackathon site for TRCAC college event</li>
+                                <li class="flex gap-2"><span class="text-sysBlue">→</span> Designed responsive UI for participant information & event structure</li>
+                            </ul>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-sysBlue">
+                            <p class="font-bold text-sm mb-2">Student Feedback Portal</p>
+                            <ul class="text-xs text-slate-400 space-y-1">
+                                <li class="flex gap-2"><span class="text-sysBlue">→</span> Responsive feedback system with structured form validation</li>
+                                <li class="flex gap-2"><span class="text-sysBlue">→</span> Built using HTML, CSS, and Bootstrap</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-3 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Certifications <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="glass-panel rounded-2xl p-5 space-y-2 text-sm text-slate-400">
+                        <p class="flex gap-2"><span class="text-sysBlue">→</span> Hardware & Networking Certification — ICIT Computer Institute</p>
+                        <p class="flex gap-2"><span class="text-sysGreen">→</span> Java + DSA + Full Stack — Apna College <span class="text-sysGreen text-[10px] ml-1">(In Progress)</span></p>
+                    </div>
+                </div>
+
+                <!-- Experience -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-3 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Experience & Activities <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="glass-panel rounded-2xl p-5 space-y-2 text-sm text-slate-400">
+                        <p class="flex gap-2"><span class="text-sysBlue">→</span> Organized "Site Replica" technical event in college</p>
+                        <p class="flex gap-2"><span class="text-sysBlue">→</span> PC assembly, upgrades & troubleshooting (hands-on)</p>
+                        <p class="flex gap-2"><span class="text-sysBlue">→</span> Repaired laptops — RAM upgrades, charging port replacements</p>
+                    </div>
+                </div>
+
+                <!-- Strengths -->
+                <div>
+                    <h3 class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-3 flex items-center gap-3">
+                        <span class="h-px flex-1 bg-sysBlue/20"></span> Strengths <span class="h-px flex-1 bg-sysBlue/20"></span>
+                    </h3>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-4 py-2 rounded-full font-bold uppercase tracking-widest">Problem Solving</span>
+                        <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-4 py-2 rounded-full font-bold uppercase tracking-widest">Quick Learner</span>
+                        <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-4 py-2 rounded-full font-bold uppercase tracking-widest">Technical Curiosity</span>
+                        <span class="text-[10px] bg-sysBlue/10 text-sysBlue border border-sysBlue/20 px-4 py-2 rounded-full font-bold uppercase tracking-widest">SW + HW Integration</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ==============================
+             DOWNLOAD SECTION
+             ============================== -->
+        <div class="mt-20">
+
+            <div class="text-center mb-10">
+                <div class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-2">// Download_Panel</div>
+                <h2 class="text-2xl font-black uppercase tracking-widest">Download <span class="text-sysBlue">Documents</span></h2>
+                <p class="mono-text text-[10px] text-slate-500 mt-2">Click below to download the full PDF versions</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- CV Download -->
+                <div class="glass-panel rounded-3xl p-10 border border-sysBlue/20 text-center hover:border-sysBlue/60 transition-all">
+                    <div class="text-5xl mb-4">📋</div>
+                    <h4 class="font-black uppercase tracking-widest text-sm mb-2">Curriculum Vitae</h4>
+                    <p class="mono-text text-[10px] text-slate-500 mb-6">Full detailed CV — All projects, skills & experience</p>
+                    
+                       
+                    <a href="./assets/docs/Soujas_Mane_CV.pdf"
+                        download="Soujas_Mane_CV.pdf"
+                        class="inline-flex items-center gap-2 px-8 py-3 bg-sysBlue text-black font-black text-xs uppercase tracking-widest rounded-xl hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-blue-500/20"
+                    >
+                        ⬇️ Download CV
+                    </a>
+                </div>
+
+                <!-- Resume Download -->
+                <div class="glass-panel rounded-3xl p-10 border border-sysGreen/20 text-center hover:border-sysGreen/60 transition-all">
+                    <div class="text-5xl mb-4">📄</div>
+                    <h4 class="font-black uppercase tracking-widest text-sm mb-2">Resume</h4>
+                    <p class="mono-text text-[10px] text-slate-500 mb-6">1-page resume — concise & recruiter-ready</p>
+                    
+                        <a href="./assets/docs/Soujas_Mane_Resume.pdf"
+                        download="Soujas_Mane_Resume.pdf"
+                        class="inline-flex items-center gap-2 px-8 py-3 bg-sysGreen text-black font-black text-xs uppercase tracking-widest rounded-xl hover:scale-[1.02] active:scale-95 transition-all shadow-lg shadow-green-500/20"
+                    >
+                        ⬇️ Download Resume
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Contact CTA -->
+            <div class="mt-8 flex justify-center">
+                
+                    <a href="./index.html#contact"
+                    class="flex items-center justify-center gap-3 px-10 py-5 glass-panel border border-sysBlue/30 text-sysBlue font-black uppercase tracking-[0.3em] rounded-2xl hover:bg-sysBlue hover:text-black transition-all"
+                >
+                    📡 Contact Me
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ==============================
+         FOOTER
+         ============================== -->
+    <footer class="py-12 px-6 border-t border-white/5 text-center mt-10">
+        <div class="max-w-7xl mx-auto flex flex-col items-center gap-6">
+            <div class="mono-text text-[10px] text-slate-500 tracking-[0.2em] uppercase">
+                System_Ver_2026.03.16 // Built_by_Soujas_Mane
+            </div>
+            <div class="h-[1px] w-20 bg-sysBlue/20"></div>
+            <p class="text-[9px] font-mono text-slate-600">// INTEGRATED_SYSTEMS_VERIFIED //</p>
+        </div>
+    </footer>
+
+    <!-- Shared JS -->
+    <script src="./script.js"></script>
+
+    <script>
+        // ==============================
+        // CV / RESUME TOGGLE
+        // ==============================
+        function switchDoc(type) {
+            const cvDoc     = document.getElementById('doc-cv');
+            const resumeDoc = document.getElementById('doc-resume');
+            const btnCV     = document.getElementById('btn-cv');
+            const btnResume = document.getElementById('btn-resume');
+            const label     = document.getElementById('doc-label');
+
+            if (type === 'cv') {
+                cvDoc.classList.remove('hidden');
+                resumeDoc.classList.add('hidden');
+                btnCV.classList.add('bg-sysBlue', 'text-black');
+                btnCV.classList.remove('text-slate-400');
+                btnResume.classList.remove('bg-sysBlue', 'text-black');
+                btnResume.classList.add('text-slate-400');
+                label.textContent = '// Currently viewing: Curriculum Vitae (CV)';
+            } else {
+                resumeDoc.classList.remove('hidden');
+                cvDoc.classList.add('hidden');
+                btnResume.classList.add('bg-sysBlue', 'text-black');
+                btnResume.classList.remove('text-slate-400');
+                btnCV.classList.remove('bg-sysBlue', 'text-black');
+                btnCV.classList.add('text-slate-400');
+                label.textContent = '// Currently viewing: Resume (1-Page)';
+            }
+        }
+    </script>
+
+</body>
+</html>

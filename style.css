@@ -1,0 +1,120 @@
+/* ==============================
+   FONTS & BASE
+   ============================== */
+body {
+    font-family: 'Outfit', sans-serif;
+}
+
+.mono-text {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ==============================
+   CIRCUIT BACKGROUND
+   ============================== */
+.circuit-bg {
+    background-image:
+        radial-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(0, 210, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 210, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px, 20px 20px, 20px 20px;
+}
+
+/* ==============================
+   GLASS PANEL — DARK MODE
+   ============================== */
+.glass-panel {
+    background: rgba(18, 18, 26, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 210, 255, 0.1);
+}
+
+/* ==============================
+   GLASS PANEL — LIGHT MODE
+   ============================== */
+html:not(.dark) .glass-panel {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 210, 255, 0.25);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* ==============================
+   LIGHT MODE — INPUT TEXT FIX
+   ============================== */
+html:not(.dark) .glass-panel input,
+html:not(.dark) .glass-panel textarea {
+    color: #0a0a0f;
+}
+
+html:not(.dark) .glass-panel input::placeholder,
+html:not(.dark) .glass-panel textarea::placeholder {
+    color: rgba(0, 0, 0, 0.35);
+}
+
+/* ==============================
+   LIGHT MODE — NAV FIX
+   ============================== */
+html:not(.dark) nav {
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+}
+
+/* ==============================
+   GLOW EFFECTS
+   ============================== */
+.glow-blue {
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+}
+
+.glow-green {
+    box-shadow: 0 0 20px rgba(0, 255, 157, 0.2);
+}
+
+/* ==============================
+   SCANLINE ANIMATION
+   ============================== */
+.scanline {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, rgba(0, 210, 255, 0.5), transparent);
+    position: absolute;
+    animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+    0%   { top: 0; }
+    100% { top: 100%; }
+}
+
+/* ==============================
+   RADAR CHART CONTAINER
+   ============================== */
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    height: 320px;
+    margin: auto;
+}
+
+/* ==============================
+   HARDWARE MODULE CARDS
+   ============================== */
+.hardware-module {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hardware-module:hover {
+    transform: translateY(-5px);
+    border-color: #00ff9d;
+    background: rgba(0, 255, 157, 0.05);
+}
+
+/* ==============================
+   DISABLED BUTTON STATE
+   ============================== */
+#submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

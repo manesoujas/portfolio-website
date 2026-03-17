@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soujas Mane | Integrated System Architect</title>
+
+    <!-- Security Headers -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src https://fonts.gstatic.com;
+        img-src 'self' data:;
+        connect-src https://api.emailjs.com;
+        frame-ancestors 'none';
+    ">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        sysBlue:  '#00d2ff',
+                        sysGreen: '#00ff9d',
+                        sysDark:  '#0a0a0f',
+                        sysCard:  '#12121a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        emailjs.init('bjoJ8FocmGAfFpHmO');
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="bg-slate-50 dark:bg-sysDark text-slate-900 dark:text-slate-100 transition-colors duration-500 overflow-x-hidden circuit-bg">
+
+    <div id="app-hud" class="relative z-10">
+
+        <!-- ==============================
+             NAVIGATION
+             ============================== -->
+        <nav class="fixed w-full top-0 z-50 glass-panel border-b border-white/5 px-6 py-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+
+                <div class="flex items-center gap-4">
+                    <!-- Nav Logo -->
+                    <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-sysBlue shadow-lg shadow-blue-500/20">
+                        <img src="./assets/images/profile.jpg" alt="Soujas Mane" class="w-full h-full object-cover">
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="mono-text text-[10px] text-sysBlue font-bold uppercase tracking-widest">Sys_Status: Active</div>
+                        <div class="mono-text text-[9px] text-slate-500 uppercase">Mumbai_Node // B.Sc_IT</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 md:gap-8">
+                    <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em]">
+                        <a href="#about"   class="hover:text-sysBlue transition-colors">.Identity</a>
+                        <a href="#stats"   class="hover:text-sysBlue transition-colors">.Diagnostics</a>
+                        <a href="#quests"  class="hover:text-sysBlue transition-colors">.Log</a>
+                        <a href="#contact" class="hover:text-sysBlue transition-colors">.Uplink</a>
+                    </div>
+                    
+                    <a href="./CV_Resume.html" class="px-4 py-2 bg-sysBlue/10 text-sysBlue border border-sysBlue/30 rounded font-mono text-[10px] font-bold uppercase tracking-widest hover:bg-sysBlue hover:text-black transition-all">
+                        📄 Data_Log
+                    </a>
+                    <button id="theme-toggle" class="p-2 glass-panel rounded-lg hover:border-sysBlue transition-colors">
+                        <span id="theme-icon">🌙</span>
+                    </button>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- ==============================
+             HERO — IDENTITY
+             ============================== -->
+        <section id="about" class="min-h-screen pt-32 pb-20 px-6 max-w-7xl mx-auto flex flex-col justify-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <div class="lg:col-span-5 flex justify-center lg:justify-start">
+                    <div class="relative w-56 h-56 md:w-72 md:h-72 glass-panel rounded-3xl p-3 border-sysBlue/30 glow-blue overflow-hidden">
+                        <div class="scanline"></div>
+                        <div class="w-full h-full rounded-2xl overflow-hidden bg-slate-800 border border-white/10">
+                            <img src="./assets/images/profile.jpg" alt="Soujas Mane Profile Photo" class="w-full h-full object-cover" loading="lazy">
+                        </div>
+                        <div class="absolute inset-0 border-[10px] border-sysDark/40 pointer-events-none"></div>
+                        <div id="ageLevel" class="absolute bottom-6 right-6 mono-text text-[10px] bg-sysBlue text-black px-2 py-1 font-bold rounded"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="mono-text text-sysBlue text-xs font-bold uppercase tracking-[0.4em] mb-4">Initial_System_Boot</div>
+                    <h1 class="text-6xl md:text-8xl font-black tracking-tighter leading-none mb-4">
+                        SOUJAS <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-sysBlue to-blue-600">MANE</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl font-medium text-slate-500 dark:text-slate-400 mb-8 max-w-xl">
+                        A B.Sc. IT Student and Technical Architect bridging the gap between
+                        <span class="text-sysBlue">Software Logic</span> and
+                        <span class="text-sysGreen">Hardware Physics</span>.
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                        <a href="#quests" class="px-8 py-4 bg-sysBlue text-white font-bold rounded-xl hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20 uppercase text-xs tracking-widest">
+                            Initialize Quests
+                        </a>
+                        <a href="./CV_Resume.html" class="px-8 py-4 glass-panel border border-white/10 rounded-xl font-bold uppercase text-xs tracking-widest hover:bg-white/5 transition-all flex items-center gap-2">
+                            💾 View CV
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==============================
+             SYSTEM DIAGNOSTICS
+             ============================== -->
+        <section id="stats" class="py-24 px-6 bg-sysDark/30">
+            <div class="max-w-7xl mx-auto">
+
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div>
+                        <h2 class="mono-text text-xs text-sysBlue mb-2 uppercase tracking-widest">01 // System_Diagnostics</h2>
+                        <h3 class="text-4xl font-extrabold">Skill Matrix</h3>
+                    </div>
+                    <p class="text-slate-500 text-sm max-w-xs font-mono">Real-time analysis of software proficiency and hardware aptitude.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                    <div class="glass-panel p-8 rounded-3xl border-white/5 glow-blue">
+                        <div class="chart-container">
+                            <canvas id="skillRadar"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="glass-panel p-8 rounded-3xl border-white/5">
+                            <h4 class="text-xl font-bold flex items-center gap-2 mb-8">
+                                <span class="text-sysGreen">🔌</span> Physical Layer Proficiencies
+                            </h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="hardware-module p-4 glass-panel rounded-xl text-center">
+                                    <div class="text-2xl mb-2">🖥️</div>
+                                    <div class="text-[10px] font-bold uppercase mb-1">PC Build</div>
+                                    <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                                        <div class="h-full bg-sysGreen" style="width: 95%"></div>
+                                    </div>
+                                </div>
+                                <div class="hardware-module p-4 glass-panel rounded-xl text-center">
+                                    <div class="text-2xl mb-2">🛠️</div>
+                                    <div class="text-[10px] font-bold uppercase mb-1">Repair</div>
+                                    <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                                        <div class="h-full bg-sysGreen" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                                <div class="hardware-module p-4 glass-panel rounded-xl text-center">
+                                    <div class="text-2xl mb-2">⚙️</div>
+                                    <div class="text-[10px] font-bold uppercase mb-1">Troubleshoot</div>
+                                    <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                                        <div class="h-full bg-sysGreen" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div class="hardware-module p-4 glass-panel rounded-xl text-center">
+                                    <div class="text-2xl mb-2">🛰️</div>
+                                    <div class="text-[10px] font-bold uppercase mb-1">Network</div>
+                                    <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                                        <div class="h-full bg-sysGreen" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-3xl border-l-4 border-l-sysBlue">
+                            <ul class="space-y-4 text-sm font-medium">
+                                <li class="flex items-center gap-3"><span class="text-sysBlue">#</span> B.Sc. IT Student based in Mumbai</li>
+                                <li class="flex items-center gap-3"><span class="text-sysBlue">#</span> Specializing in Java, DSA & Full-Stack</li>
+                                <li class="flex items-center gap-3"><span class="text-sysBlue">#</span> Professional Computer Hardware Technician</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================
+             DEPLOYMENT LOG
+             ============================== -->
+        <section id="quests" class="py-24 px-6 max-w-7xl mx-auto">
+            <h2 class="mono-text text-xs text-sysBlue mb-4 uppercase tracking-widest">02 // Deployment_Log</h2>
+            <h3 class="text-4xl font-extrabold mb-16">Successful Modules</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <div class="group glass-panel rounded-3xl p-8 border-white/5 hover:border-sysBlue/40 transition-all">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-2xl"><img src="./assets/icon/hackcrypt_logo.ico" alt="HackCrypt"  class="w-14 h-14"></div>
+                        <div class="mono-text text-[10px] text-sysBlue border border-sysBlue/30 px-2 py-1 rounded">Module_A</div>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3">HackCrypt Hackathon Website</h4>
+                    <p class="text-slate-500 dark:text-slate-400 mb-6 text-sm">Official hackathon website for TRCAC — responsive UI, event information, and real-world college-level event management.</p>
+                    <div class="flex gap-3 mb-8">
+                        <span class="text-[10px] font-mono bg-white/5 px-2 py-1 rounded">HTML</span>
+                        <span class="text-[10px] font-mono bg-white/5 px-2 py-1 rounded">CSS</span>
+                        <span class="text-[10px] font-mono bg-white/5 px-2 py-1 rounded">JS</span>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <a href="https://www.trcac.org.in/hackcrypt/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold uppercase tracking-widest text-sysBlue flex items-center gap-2 group-hover:gap-4 transition-all">
+                            Live Site <span>→</span>
+                        </a>
+                        <a href="https://github.com/manesoujas" target="_blank" rel="noopener noreferrer" class="text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-sysBlue flex items-center gap-2 transition-all">
+                            Source <span>→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="group glass-panel rounded-3xl p-8 border-white/5 hover:border-sysBlue/40 transition-all">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="text-4xl">📝</div>
+                        <div class="mono-text text-[10px] text-sysBlue border border-sysBlue/30 px-2 py-1 rounded">Module_B</div>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-3">Student Feedback Portal</h4>
+                    <p class="text-slate-500 dark:text-slate-400 mb-6 text-sm">Full-featured registration and review system designed for academic validation.</p>
+                    <div class="flex gap-3 mb-8">
+                        <span class="text-[10px] font-mono bg-white/5 px-2 py-1 rounded">Form_Logic</span>
+                        <span class="text-[10px] font-mono bg-white/5 px-2 py-1 rounded">UI_Kit</span>
+                    </div>
+                    <a href="https://github.com/manesoujas" target="_blank" rel="noopener noreferrer" class="text-xs font-bold uppercase tracking-widest text-sysBlue flex items-center gap-2 group-hover:gap-4 transition-all">
+                        Inspect Source <span>→</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==============================
+             CONTACT — SERVER UPLINK
+             ============================== -->
+        <section id="contact" class="py-24 px-6 max-w-4xl mx-auto">
+            <div class="glass-panel p-10 md:p-16 rounded-[40px] border-sysBlue/20 text-center relative overflow-hidden glow-blue">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sysBlue to-transparent opacity-50"></div>
+
+                <h2 class="text-4xl md:text-6xl font-black mb-4 tracking-tighter uppercase">Establish <span class="text-sysBlue">Uplink</span></h2>
+                <p class="mono-text text-xs text-slate-500 mb-12 uppercase tracking-widest">Awaiting Communication Packet</p>
+
+                <form id="contact-form" class="space-y-6 text-left" novalidate>
+
+                    <input type="hidden" name="time" id="time-field">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="input-name" class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-2 block">Identity_Name</label>
+                            <input
+                                id="input-name"
+                                type="text"
+                                name="name"
+                                required
+                                minlength="2"
+                                maxlength="80"
+                                autocomplete="name"
+                                placeholder="Your name"
+                                class="w-full glass-panel rounded-xl px-5 py-4 focus:outline-none focus:border-sysBlue transition-colors"
+                            >
+                            <p class="text-red-400 text-[10px] mt-1 hidden" id="name-error">Please enter your name.</p>
+                        </div>
+                        <div>
+                            <label for="input-email" class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-2 block">Return_Address (Email)</label>
+                            <input
+                                id="input-email"
+                                type="email"
+                                name="from_email"
+                                required
+                                maxlength="120"
+                                autocomplete="email"
+                                placeholder="your@email.com"
+                                class="w-full glass-panel rounded-xl px-5 py-4 focus:outline-none focus:border-sysBlue transition-colors"
+                            >
+                            <p class="text-red-400 text-[10px] mt-1 hidden" id="email-error">Please enter a valid email.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="input-message" class="mono-text text-[10px] text-sysBlue uppercase tracking-widest mb-2 block">Packet_Data (Message)</label>
+                        <textarea
+                            id="input-message"
+                            name="message"
+                            rows="4"
+                            required
+                            minlength="10"
+                            maxlength="2000"
+                            placeholder="Your message..."
+                            class="w-full glass-panel rounded-xl px-5 py-4 focus:outline-none focus:border-sysBlue transition-colors resize-none"
+                        ></textarea>
+                        <p class="text-red-400 text-[10px] mt-1 hidden" id="message-error">Message must be at least 10 characters.</p>
+                    </div>
+
+                    <p id="form-status" class="text-center text-sm hidden"></p>
+
+                    <button
+                        type="submit"
+                        id="submit-btn"
+                        class="w-full py-5 bg-sysBlue text-black font-black uppercase tracking-[0.3em] rounded-2xl shadow-lg shadow-blue-500/20 hover:scale-[1.02] active:scale-95 transition-all"
+                    >
+                        Transmit Data
+                    </button>
+
+                </form>
+
+                <div class="mt-16 pt-12 border-t border-white/5 flex flex-wrap justify-center gap-12 opacity-60">
+                    <a href="https://github.com/manesoujas" target="_blank" rel="noopener noreferrer" class="hover:text-sysBlue transition-colors">
+                        <span class="font-mono text-[10px]">⌨️ GitHub</span>
+                    </a>
+                    <a href="" class="hover:text-sysBlue transition-colors">
+                        <span class="font-mono text-[10px]">💼 LinkedIn</span>
+                    </a>
+                    <a href="mailto:manesoujas@gmail.com" class="hover:text-sysBlue transition-colors">
+                        <span class="font-mono text-[10px]">📧 Email</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================
+             FOOTER
+             ============================== -->
+        <footer class="py-12 px-6 border-t border-white/5 text-center">
+            <div class="max-w-7xl mx-auto flex flex-col items-center gap-6">
+                <div class="mono-text text-[10px] text-slate-500 tracking-[0.2em] uppercase">
+                    System_Ver_2026.03.16 // Built_by_Soujas_Mane
+                </div>
+                <div class="h-[1px] w-20 bg-sysBlue/20"></div>
+                <p class="text-[9px] font-mono text-slate-600">// INTEGRATED_SYSTEMS_VERIFIED //</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- ==============================
+         SUCCESS MODAL
+         ============================== -->
+    <div id="thank-you-screen" class="hidden fixed inset-0 z-[110] glass-panel flex items-center justify-center p-6 backdrop-blur-xl">
+        <div class="max-w-md w-full glass-panel p-12 rounded-[40px] text-center border-sysBlue shadow-2xl">
+            <div class="text-7xl mb-6">📡</div>
+            <h3 class="text-3xl font-black mb-4 uppercase tracking-tighter">Transmission Received</h3>
+            <p class="text-slate-500 mb-8 font-mono text-sm uppercase">Packet delivered successfully. Response pending.</p>
+            <button id="return-btn" class="w-full py-4 border border-sysBlue text-sysBlue font-bold rounded-2xl hover:bg-sysBlue hover:text-black transition-all uppercase text-xs tracking-widest">
+                Return to Modules
+            </button>
+        </div>
+    </div>
+
+    <!-- ==============================
+         SCRIPTS
+         ============================== -->
+    <script src="./script.js"></script>
+
+</body>
+</html>
