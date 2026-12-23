@@ -29,6 +29,10 @@ body {
     border: 1px solid rgba(0, 210, 255, 0.1);
 }
 
+/* Panels inside panels have nothing sharp behind them; skip the costly blur */
+.glass-panel .glass-panel,
+html:not(.dark) .glass-panel .glass-panel { backdrop-filter: none; }
+
 /* ==============================
    GLASS PANEL — LIGHT MODE
    ============================== */
@@ -150,7 +154,7 @@ html:not(.dark) nav {
 
 .core-rail { display: none; }
 
-.has-3d .core { height: 480vh; }
+.has-3d .core { height: 800vh; }
 
 .has-3d .core-stage {
     position: sticky;
@@ -210,6 +214,39 @@ html:not(.dark) nav {
     .has-3d .core-step h4 { font-size: 2rem; margin-bottom: 0.5rem; }
     .has-3d .core-step p { font-size: 1rem; }
     .has-3d .core-rail { margin-top: 1rem; }
+}
+
+/* Captions step aside while the camera flies through the chip */
+.has-3d .core-stage > div { transition: opacity 0.4s; }
+.has-3d .is-diving .core-stage > div { opacity: 0; }
+
+/* ==============================
+   CHIP DOCKS — empty spaces in the page where the 3D chip sits
+   ============================== */
+.chip-dock { display: none; }
+
+.has-3d .chip-dock-top {
+    display: block;
+    height: clamp(200px, 34vh, 320px);
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .has-3d .quests-head {
+        min-height: 230px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    .has-3d .chip-dock-side {
+        display: block;
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 340px;
+        height: 230px;
+    }
 }
 
 /* ==============================
@@ -281,4 +318,110 @@ html:not(.dark) nav {
     }
 
     .anim [data-tilt]:hover::after { opacity: 1; }
+}
+
+/* ==============================
+   POWER-ON INTRO (first visit only)
+   html.intro hides the hero, .intro-go plays it in
+   ============================== */
+.intro nav,
+.intro .intro-item { opacity: 0; }
+
+.intro .intro-photo { filter: brightness(0.06); }
+
+.intro .intro-name {
+    -webkit-mask: linear-gradient(to left, #000 45%, transparent 55%) 0 0 / 250% 100%;
+    mask: linear-gradient(to left, #000 45%, transparent 55%) 0 0 / 250% 100%;
+}
+
+.intro-go .intro-name  { animation: intro-sweep 1s 1s cubic-bezier(0.3, 0, 0.2, 1) both; }
+.intro-go .intro-photo { animation: intro-light 1.1s 1.2s ease-out both; }
+.intro-go .intro-item  { animation: intro-rise 0.8s 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.intro-go nav          { animation: intro-fade 0.8s 1.7s both; }
+
+@keyframes intro-sweep {
+    from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+    to   { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+}
+
+@keyframes intro-light {
+    0%   { filter: brightness(0.06); }
+    20%  { filter: brightness(0.6); }
+    32%  { filter: brightness(0.2); }
+    100% { filter: brightness(1); }
+}
+
+@keyframes intro-rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes intro-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ==============================
+   LINE ICONS (symbols live at the top of index.html)
+   ============================== */
+.icon {
+    display: inline-block;
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: -0.25em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icon-glow {
+    color: #0077a3;
+}
+
+.dark .icon-glow {
+    color: #00d2ff;
+    filter: drop-shadow(0 0 6px rgba(0, 210, 255, 0.55));
+}
+
+/* ==============================
+   CORNER BRACKETS — same marks the 3D chip uses
+   ============================== */
+.brackets { position: relative; }
+
+.brackets::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border: 1.5px solid #0077a3;
+    pointer-events: none;
+    -webkit-mask:
+        linear-gradient(#000 0 0) 0 0, linear-gradient(#000 0 0) 100% 0,
+        linear-gradient(#000 0 0) 0 100%, linear-gradient(#000 0 0) 100% 100%;
+    mask:
+        linear-gradient(#000 0 0) 0 0, linear-gradient(#000 0 0) 100% 0,
+        linear-gradient(#000 0 0) 0 100%, linear-gradient(#000 0 0) 100% 100%;
+    -webkit-mask-size: 26px 26px;
+    mask-size: 26px 26px;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.dark .brackets::before { border-color: #00d2ff; }
+
+.brackets-hover::before {
+    inset: -7px;
+    -webkit-mask-size: 12px 12px;
+    mask-size: 12px 12px;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 0.2s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brackets-hover:hover::before,
+.brackets-hover:focus-visible::before {
+    opacity: 1;
+    transform: none;
 }

@@ -2,13 +2,11 @@
 // THEME TOGGLE
 // ==============================
 const themeToggle = document.getElementById('theme-toggle');
-const themeIcon   = document.getElementById('theme-icon');
 const html        = document.documentElement;
 
 themeToggle.addEventListener('click', () => {
     html.classList.toggle('dark');
     const isDark = html.classList.contains('dark');
-    themeIcon.textContent = isDark ? '☀️' : '🌙';
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
     updateChartColors(isDark);
 });
@@ -154,7 +152,7 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
     if (!validateForm(name, email, message)) return;
 
     if (!checkRateLimit()) {
-        status.textContent = '⚠️ Too many attempts. Please wait a few minutes.';
+        status.textContent = 'Too many attempts. Please wait a few minutes.';
         status.className   = 'text-center text-sm text-yellow-400';
         status.classList.remove('hidden');
         return;
@@ -177,7 +175,7 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
             btn.disabled    = false;
         })
         .catch((error) => {
-            status.textContent = '❌ Transmission failed. Please try again.';
+            status.textContent = 'Transmission failed. Please try again.';
             status.className   = 'text-center text-sm text-red-400';
             status.classList.remove('hidden');
             console.error('EmailJS error:', error);
@@ -193,7 +191,6 @@ window.onload = () => {
     const isDark = localStorage.getItem('theme') !== 'light';
     if (!isDark) {
         html.classList.remove('dark');
-        themeIcon.textContent = '🌙';
     }
     initChart(isDark);
 };
