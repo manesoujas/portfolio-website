@@ -59,6 +59,9 @@
 
 <body class="bg-slate-50 dark:bg-sysDark text-slate-900 dark:text-slate-100 transition-colors duration-500 overflow-x-hidden circuit-bg">
 
+    <!-- 3D processor, drawn by scene3d.js -->
+    <canvas id="scene3d" aria-hidden="true"></canvas>
+
     <div id="app-hud" class="relative z-10">
 
         <!-- ==============================
@@ -81,6 +84,7 @@
                 <div class="flex items-center gap-4 md:gap-8">
                     <div class="hidden md:flex gap-6 text-[10px] font-bold uppercase tracking-[0.2em]">
                         <a href="#about"   class="hover:text-sysBlue transition-colors">.Identity</a>
+                        <a href="#core"    class="hover:text-sysBlue transition-colors">.Core</a>
                         <a href="#stats"   class="hover:text-sysBlue transition-colors">.Diagnostics</a>
                         <a href="#quests"  class="hover:text-sysBlue transition-colors">.Log</a>
                         <a href="#contact" class="hover:text-sysBlue transition-colors">.Uplink</a>
@@ -95,16 +99,17 @@
                 </div>
 
             </div>
+            <div id="scroll-progress" aria-hidden="true"></div>
         </nav>
 
         <!-- ==============================
              HERO — IDENTITY
              ============================== -->
         <section id="about" class="min-h-screen pt-32 pb-20 px-6 max-w-7xl mx-auto flex flex-col justify-center">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div id="hero-depth" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
                 <div class="lg:col-span-5 flex justify-center lg:justify-start">
-                    <div class="relative w-56 h-56 md:w-72 md:h-72 glass-panel rounded-3xl p-3 border-sysBlue/30 glow-blue overflow-hidden">
+                    <div data-tilt="14" class="relative w-56 h-56 md:w-72 md:h-72 glass-panel rounded-3xl p-3 border-sysBlue/30 glow-blue overflow-hidden">
                         <div class="scanline"></div>
                         <div class="w-full h-full rounded-2xl overflow-hidden bg-slate-800 border border-white/10">
                             <img src="./assets/images/profile.jpg" alt="Soujas Mane Profile Photo" class="w-full h-full object-cover" loading="lazy">
@@ -139,12 +144,54 @@
         </section>
 
         <!-- ==============================
+             CORE — EXPLODED PROCESSOR
+             ============================== -->
+        <section id="core" class="core">
+            <div class="core-stage py-24 px-6 max-w-7xl mx-auto w-full">
+                <div class="mb-10 lg:mb-14">
+                    <h2 class="mono-text text-xs text-sysBlue mb-2 uppercase tracking-widest">00 // Core_Architecture</h2>
+                    <h3 class="text-2xl font-extrabold">What I'm built from</h3>
+                </div>
+                <div>
+                <ol class="core-steps">
+                    <li class="core-step is-active">
+                        <div class="mono-text text-xs text-emerald-700 dark:text-sysGreen font-bold mb-3">Heat spreader</div>
+                        <h4 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Interface</h4>
+                        <p class="text-lg text-slate-600 dark:text-slate-300">The surface people touch. Responsive pages in HTML, CSS, Tailwind and Bootstrap.</p>
+                    </li>
+                    <li class="core-step">
+                        <div class="mono-text text-xs text-emerald-700 dark:text-sysGreen font-bold mb-3">Silicon die</div>
+                        <h4 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Logic</h4>
+                        <p class="text-lg text-slate-600 dark:text-slate-300">Where the work happens. Java, JavaScript, Python and C++, backed by data structures and algorithms.</p>
+                    </li>
+                    <li class="core-step">
+                        <div class="mono-text text-xs text-emerald-700 dark:text-sysGreen font-bold mb-3">Substrate</div>
+                        <h4 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Data</h4>
+                        <p class="text-lg text-slate-600 dark:text-slate-300">The routes between parts. SQL and MongoDB keep information stored and moving.</p>
+                    </li>
+                    <li class="core-step">
+                        <div class="mono-text text-xs text-emerald-700 dark:text-sysGreen font-bold mb-3">Socket</div>
+                        <h4 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Hardware</h4>
+                        <p class="text-lg text-slate-600 dark:text-slate-300">What it all plugs into. Hands-on PC building, repair, troubleshooting and networking.</p>
+                    </li>
+                </ol>
+                <div class="core-rail" aria-hidden="true">
+                    <span class="core-tick is-active"></span>
+                    <span class="core-tick"></span>
+                    <span class="core-tick"></span>
+                    <span class="core-tick"></span>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==============================
              SYSTEM DIAGNOSTICS
              ============================== -->
         <section id="stats" class="py-24 px-6 bg-sysDark/30">
             <div class="max-w-7xl mx-auto">
 
-                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div class="reveal flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
                     <div>
                         <h2 class="mono-text text-xs text-sysBlue mb-2 uppercase tracking-widest">01 // System_Diagnostics</h2>
                         <h3 class="text-4xl font-extrabold">Skill Matrix</h3>
@@ -154,14 +201,14 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
-                    <div class="glass-panel p-8 rounded-3xl border-white/5 glow-blue">
+                    <div class="reveal reveal-left glass-panel p-8 rounded-3xl border-white/5 glow-blue">
                         <div class="chart-container">
                             <canvas id="skillRadar"></canvas>
                         </div>
                     </div>
 
                     <div class="space-y-8">
-                        <div class="glass-panel p-8 rounded-3xl border-white/5">
+                        <div class="reveal reveal-right glass-panel p-8 rounded-3xl border-white/5">
                             <h4 class="text-xl font-bold flex items-center gap-2 mb-8">
                                 <span class="text-sysGreen">🔌</span> Physical Layer Proficiencies
                             </h4>
@@ -197,7 +244,7 @@
                             </div>
                         </div>
 
-                        <div class="glass-panel p-6 rounded-3xl border-l-4 border-l-sysBlue">
+                        <div class="reveal reveal-right glass-panel p-6 rounded-3xl border-l-4 border-l-sysBlue">
                             <ul class="space-y-4 text-sm font-medium">
                                 <li class="flex items-center gap-3"><span class="text-sysBlue">#</span> B.Sc. IT Student based in Mumbai</li>
                                 <li class="flex items-center gap-3"><span class="text-sysBlue">#</span> Specializing in Java, DSA & Full-Stack</li>
@@ -214,12 +261,13 @@
              DEPLOYMENT LOG
              ============================== -->
         <section id="quests" class="py-24 px-6 max-w-7xl mx-auto">
-            <h2 class="mono-text text-xs text-sysBlue mb-4 uppercase tracking-widest">02 // Deployment_Log</h2>
-            <h3 class="text-4xl font-extrabold mb-16">Successful Modules</h3>
+            <h2 class="reveal mono-text text-xs text-sysBlue mb-4 uppercase tracking-widest">02 // Deployment_Log</h2>
+            <h3 class="reveal text-4xl font-extrabold mb-16">Successful Modules</h3>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-                <div class="group glass-panel rounded-3xl p-8 border-white/5 hover:border-sysBlue/40 transition-all">
+                <div class="reveal reveal-left">
+                <div data-tilt="7" class="group h-full glass-panel rounded-3xl p-8 border-white/5 hover:border-sysBlue/40 transition-all">
                     <div class="flex justify-between items-start mb-6">
                         <div class="text-2xl"><img src="./assets/icon/hackcrypt_logo.ico" alt="HackCrypt"  class="w-14 h-14"></div>
                         <div class="mono-text text-[10px] text-sysBlue border border-sysBlue/30 px-2 py-1 rounded">Module_A</div>
@@ -240,8 +288,10 @@
                         </a>
                     </div>
                 </div>
+                </div>
 
-                <div class="group glass-panel rounded-3xl p-8 border-white/5 hover:border-sysBlue/40 transition-all">
+                <div class="reveal reveal-right" style="--delay: 0.12s">
+                <div data-tilt="7" class="group h-full glass-panel rounded-3xl p-8 border-white/5 hover:border-sysBlue/40 transition-all">
                     <div class="flex justify-between items-start mb-6">
                         <div class="text-4xl">📝</div>
                         <div class="mono-text text-[10px] text-sysBlue border border-sysBlue/30 px-2 py-1 rounded">Module_B</div>
@@ -256,6 +306,7 @@
                         Inspect Source <span>→</span>
                     </a>
                 </div>
+                </div>
 
             </div>
         </section>
@@ -264,7 +315,7 @@
              CONTACT — SERVER UPLINK
              ============================== -->
         <section id="contact" class="py-24 px-6 max-w-4xl mx-auto">
-            <div class="glass-panel p-10 md:p-16 rounded-[40px] border-sysBlue/20 text-center relative overflow-hidden glow-blue">
+            <div class="reveal glass-panel p-10 md:p-16 rounded-[40px] border-sysBlue/20 text-center relative overflow-hidden glow-blue">
                 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sysBlue to-transparent opacity-50"></div>
 
                 <h2 class="text-4xl md:text-6xl font-black mb-4 tracking-tighter uppercase">Establish <span class="text-sysBlue">Uplink</span></h2>
@@ -380,6 +431,8 @@
          SCRIPTS
          ============================== -->
     <script src="./script.js"></script>
+    <script src="./animations.js"></script>
+    <script src="./scene3d.js"></script>
 
 </body>
 </html>

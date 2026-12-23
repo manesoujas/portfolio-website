@@ -118,3 +118,167 @@ html:not(.dark) nav {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* ==============================
+   3D SCENE CANVAS
+   ============================== */
+#scene3d {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    z-index: 0;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.has-3d #scene3d { display: block; }
+#scene3d.is-ready { visibility: visible; }
+
+/* ==============================
+   CORE SECTION — static list by default,
+   pinned scroll sequence when 3D is running
+   ============================== */
+.core-steps {
+    display: grid;
+    gap: 2rem;
+    max-width: 30rem;
+}
+
+.core-rail { display: none; }
+
+.has-3d .core { height: 480vh; }
+
+.has-3d .core-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding-top: 6rem;
+    padding-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.has-3d .core-steps > .core-step {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: perspective(900px) translateY(40px) rotateX(-28deg);
+    transform-origin: 50% 0;
+}
+
+/* Only animate captions once the scene runs, so nothing fades during page load */
+.scene-on .core-steps > .core-step {
+    transition: opacity 0.35s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.has-3d .core-steps > .core-step.is-active {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s;
+}
+
+.has-3d .core-rail {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+}
+
+.core-tick {
+    width: 2.5rem;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(100, 116, 139, 0.35);
+    transition: background 0.3s;
+}
+
+.core-tick.is-active { background: #00d2ff; }
+
+@media (max-width: 1023px) and (orientation: portrait) {
+    .has-3d .core-stage { justify-content: space-between; }
+    .has-3d .core-rail { margin-top: 1.5rem; }
+}
+
+@media (max-height: 520px) {
+    .has-3d .core-stage { padding-top: 5rem; padding-bottom: 1rem; }
+    .has-3d .core-stage > div:first-child { margin-bottom: 1rem; }
+    .has-3d .core-step { max-width: 45vw; }
+    .has-3d .core-step h4 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .has-3d .core-step p { font-size: 1rem; }
+    .has-3d .core-rail { margin-top: 1rem; }
+}
+
+/* ==============================
+   SCROLL PROGRESS (bottom edge of nav)
+   ============================== */
+#scroll-progress {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #00d2ff, #00ff9d);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+
+/* ==============================
+   REVEAL ON SCROLL
+   ============================== */
+/* Sideways entrances must not widen the page (clip keeps sticky working) */
+#app-hud { overflow-x: clip; }
+
+.anim .reveal {
+    opacity: 0;
+    transform: perspective(1200px) translateY(70px) rotateX(-18deg);
+    transform-origin: 50% 0;
+    transition: opacity 0.7s, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--delay, 0s);
+}
+
+@media (min-width: 768px) {
+    .anim .reveal-left  { transform: perspective(1200px) translateX(-70px) rotateY(24deg); }
+    .anim .reveal-right { transform: perspective(1200px) translateX(70px) rotateY(-24deg); }
+}
+
+.anim .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Skill bars fill once their panel is in view */
+.anim .reveal .hardware-module .bg-sysGreen {
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+}
+
+.anim .reveal.is-visible .hardware-module .bg-sysGreen { transform: none; }
+
+/* ==============================
+   3D TILT CARDS
+   ============================== */
+@media (hover: hover) and (pointer: fine) {
+    .anim [data-tilt] {
+        position: relative;
+        transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        transition: transform 0.25s ease-out, border-color 0.3s;
+    }
+
+    .anim [data-tilt]::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s;
+        background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(0, 210, 255, 0.16), transparent 65%);
+    }
+
+    .anim [data-tilt]:hover::after { opacity: 1; }
+}
